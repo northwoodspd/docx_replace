@@ -55,7 +55,7 @@ module DocxReplace
         @zip_file.entries.each do |e|
           unless e.name == DOCUMENT_FILE_PATH
             zos.put_next_entry(e.name)
-            zos.print e.get_input_stream.read
+            zos.print e.get_input_stream.read if e.file?
           end
         end
 
@@ -70,7 +70,7 @@ module DocxReplace
         path = new_path
       end
       FileUtils.mv(temp_file.path, path)
-      @zip_file = Zip::File.new(path, true)
+      @zip_file = Zip::File.new(path, create: true)
     end
   end
 end
